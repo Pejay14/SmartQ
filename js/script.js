@@ -452,6 +452,130 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================================
+       PROJECT BUDGET CALCULATOR
+    ===================================================== */
+
+    const budgetCategories =
+        document.querySelectorAll(
+            "[data-budget-category]"
+        );
+
+    const pesoFormatter =
+        new Intl.NumberFormat(
+            "en-PH",
+            {
+                style: "currency",
+                currency: "PHP",
+                minimumFractionDigits: 2
+            }
+        );
+
+    function formatPeso(amount) {
+        return pesoFormatter.format(amount);
+    }
+
+    function calculateBudget() {
+        let grandTotal = 0;
+
+        budgetCategories.forEach((category) => {
+            let categoryTotal = 0;
+
+            category.querySelectorAll(
+                "[data-budget-row]"
+            ).forEach((row) => {
+                const duration =
+                    row.querySelector("[data-duration]");
+                const rate =
+                    row.querySelector("[data-rate]");
+                const quantity =
+                    row.querySelector("[data-quantity]");
+                const unitCost =
+                    row.querySelector("[data-unit-cost]");
+
+                let rowTotal = 0;
+
+                if (duration && rate) {
+                    rowTotal =
+                        (Number(duration.value) || 0) *
+                        (Number(rate.value) || 0);
+                } else if (quantity && unitCost) {
+                    rowTotal =
+                        (Number(quantity.value) || 0) *
+                        (Number(unitCost.value) || 0);
+                }
+
+                categoryTotal += rowTotal;
+
+                const rowTotalElement =
+                    row.querySelector("[data-row-total]");
+
+                if (rowTotalElement) {
+                    rowTotalElement.textContent =
+                        formatPeso(rowTotal);
+                }
+            });
+
+            const categoryTotalElement =
+                category.querySelector(
+                    "[data-category-total]"
+                );
+
+            if (categoryTotalElement) {
+                categoryTotalElement.textContent =
+                    formatPeso(categoryTotal);
+            }
+
+            const categoryName =
+                category.getAttribute(
+                    "data-budget-category"
+                );
+
+            const summary =
+                document.querySelector(
+                    `[data-summary-${categoryName}]`
+                );
+
+            if (summary) {
+                summary.textContent =
+                    formatPeso(categoryTotal);
+            }
+
+            grandTotal += categoryTotal;
+        });
+
+        const grandTotalElement =
+            document.getElementById("grandTotal");
+        const grandTotalSummary =
+            document.getElementById(
+                "grandTotalSummary"
+            );
+
+        if (grandTotalElement) {
+            grandTotalElement.textContent =
+                formatPeso(grandTotal);
+        }
+
+        if (grandTotalSummary) {
+            grandTotalSummary.textContent =
+                formatPeso(grandTotal);
+        }
+    }
+
+    document
+        .querySelectorAll(
+            ".budget-section .budget-input"
+        )
+        .forEach((input) => {
+            input.addEventListener(
+                "input",
+                calculateBudget
+            );
+        });
+
+    calculateBudget();
+
+
+    /* =====================================================
        INITIALIZE
     ===================================================== */
 
