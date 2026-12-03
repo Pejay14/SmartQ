@@ -2632,6 +2632,10 @@ td:first-child {
     font-size: 22px;
 }
 
+.section-dark .communication-block > h3 {
+    color: var(--white);
+}
+
 .communication-objectives,
 .communication-methods {
     display: grid;
@@ -2647,6 +2651,26 @@ td:first-child {
     box-shadow: var(--shadow-sm);
 }
 
+.section-dark .communication-card {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.section-dark .communication-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 204, 0, 0.52);
+    background: rgba(255, 255, 255, 0.12);
+}
+
 .communication-card > span {
     display: block;
     margin-bottom: 12px;
@@ -2656,6 +2680,10 @@ td:first-child {
     letter-spacing: 0.12em;
 }
 
+.section-dark .communication-card > span {
+    color: var(--gold);
+}
+
 .communication-card h4 {
     margin-bottom: 8px;
     color: var(--navy);
@@ -2663,9 +2691,66 @@ td:first-child {
     font-size: 16px;
 }
 
+.section-dark .communication-card h4 {
+    color: var(--white);
+}
+
 .communication-card p {
     color: var(--gray-dark);
     font-size: 13px;
+}
+
+.section-dark .communication-card p {
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.section-dark .communication-block .table-wrapper {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.section-dark .communication-block table {
+    background: transparent;
+}
+
+.section-dark .communication-block thead {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.section-dark .communication-block th {
+    border-right-color: rgba(255, 255, 255, 0.14);
+}
+
+.section-dark .communication-block .communication-stakeholder-table th,
+.section-dark .communication-block .communication-matrix th {
+    color: var(--gold);
+}
+
+.section-dark .communication-block tbody tr {
+    background: rgba(255, 255, 255, 0.045);
+}
+
+.section-dark .communication-block td {
+    border-right-color: rgba(255, 255, 255, 0.08);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.section-dark .communication-block tbody tr:last-child td {
+    border-bottom-color: transparent;
+}
+
+.section-dark .communication-block td:first-child {
+    color: var(--white);
+}
+
+.section-dark .communication-block tbody tr:hover {
+    background: rgba(255, 204, 0, 0.08);
 }
 
 .communication-stakeholder-table {
